@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>P-101 | PLC signal viewer</title>
+<link href="style.css" rel="stylesheet">
+<header><div class="wrap"><strong>JW <span>/</span> Control systems lab</strong><small>Offline simulation</small></div></header>
+<main class="wrap">
+  <div class="title"><h1>Why won’t P-101 start?</h1><button id="reset">Reset example</button></div>
+  <p class="intro">Follow the valve feedback from the panel to the operator display. Change one signal at a time.</p>
+  <section class="grid">
+    <aside>
+      <h2>Simulated inputs</h2>
+      <label><input type="checkbox" id="open"><span>Open limit<small>ZSO-101</small></span></label>
+      <label><input type="checkbox" id="closed" checked><span>Closed limit<small>ZSC-101</small></span></label>
+      <label><input type="checkbox" id="valid" checked><span>Valid input quality</span></label>
+      <label><input type="checkbox" id="fresh" checked><span>Fresh HMI data</span></label>
+      <label><input type="checkbox" id="swapped"><span>Swap PLC inputs<small>Simulate a mapping error</small></span></label>
+    </aside>
+    <div class="right">
+      <article aria-live="polite" id="display" class="wait">
+        <div class="top"><h2>Operator display</h2><small>P-101 &nbsp; / &nbsp; Inlet valve</small></div>
+        <h3 id="headline">Loading simulation…</h3>
+        <p id="message"></p>
+        <div class="trace"><div><small>Valve condition</small><b id="condition"></b></div><div><small>Feedback</small><b id="feedback"></b></div><div><small>Display quality</small><b id="quality"></b></div></div>
+      </article>
+      <section class="map">
+        <div class="top"><h2>Signal trace</h2><small id="mapping"></small></div>
+        <table>
+          <thead><tr><th>Field tag</th><th>Terminals</th><th>Channel</th><th>PLC variable</th><th>Bit</th></tr></thead>
+          <tbody id="signals"></tbody>
+        </table>
+        <p id="detail"></p>
+      </section>
+    </div>
+  </section>
+  <section class="source">
+    <div class="top"><h2>PLC logic</h2><small id="code"></small></div>
+    <div class="branches" id="branches"></div>
+    <p>Highlighted branch from the JavaScript model. The PLC diagnostic is independent of HMI freshness.</p>
+  </section>
+  <footer>Fictional circuit · Read-only diagnostics · No connection to plant equipment</footer>
+</main>
+<script src="model.js"></script>
+<script src="view.js"></script>
+</html>

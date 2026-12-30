@@ -1,0 +1,3 @@
+field_tag,function,terminal_pair,channel,plc_variable
+ZSO-101,Open limit,X1:11-12,DI-00,OpenFb
+ZSC-101,Closed limit,X1:13-14,DI-01,ClosedFb
